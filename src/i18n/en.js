@@ -19,18 +19,6 @@ export default {
   'nav.analytics': 'Analytics',
   'nav.manage': 'Manage Students',
 
-  // Password gate
-  'gate.prompt': 'Enter the team password to continue',
-  'gate.placeholder': 'Team password',
-  'gate.enter': 'Enter',
-  'gate.entering': 'OOS. Enter in the Dojo.',
-  'gate.error1': 'Keikoku. Try again.',
-  'gate.error2': 'Hansoku-Chui. Do 2 Sochin and Try again.',
-  'gate.error3': 'Hansoku. You are not among the descendants of Funakoshi and Tabata.',
-  'gate.lockedTitle': 'Hansoku.',
-  'gate.lockedBody': 'You are not among the descendants of Funakoshi and Tabata.',
-  'gate.tryAgainIn': 'Try again in {time}',
-
   // Today
   'today.eyebrow': '{date} · Class {n}',
   'today.title': 'Today',

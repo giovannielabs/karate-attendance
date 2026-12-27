@@ -8,7 +8,6 @@ import AwardsTab from './components/AwardsTab';
 import AnalyticsTab from './components/AnalyticsTab';
 import ChartsTab from './components/ChartsTab';
 import ManageStudentsTab from './components/ManageStudentsTab';
-import PasswordGate from './components/PasswordGate';
 import LanguageToggle from './components/LanguageToggle';
 import { useLang } from './i18n';
 
@@ -74,7 +73,6 @@ export default function App() {
   }
 
   return (
-    <PasswordGate>
     <div className="max-w-[1400px] mx-auto p-4">
       <header className="text-center mb-6 relative">
         <LanguageToggle className="absolute right-0 top-0 no-print" />
@@ -156,6 +154,5 @@ export default function App() {
         )}
       </main>
     </div>
-    </PasswordGate>
   );
 }

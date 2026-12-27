@@ -21,18 +21,6 @@ export default {
   'nav.analytics': '分析',
   'nav.manage': '生徒管理',
 
-  // Password gate
-  'gate.prompt': 'チームのパスワードを入力してください',
-  'gate.placeholder': 'チームパスワード',
-  'gate.enter': '入る',
-  'gate.entering': '押忍。道場へどうぞ。',
-  'gate.error1': '警告。もう一度。',
-  'gate.error2': '反則注意。壮鎮を2回やってから、もう一度。',
-  'gate.error3': '反則。あなたは船越と田畑の系譜にはいません。',
-  'gate.lockedTitle': '反則。',
-  'gate.lockedBody': 'あなたは船越と田畑の系譜にはいません。',
-  'gate.tryAgainIn': '{time} 後にもう一度',
-
   // Today
   'today.eyebrow': '{date} · 第{n}回',
   'today.title': '今日',
