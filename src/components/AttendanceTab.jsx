@@ -35,6 +35,32 @@ export default function AttendanceTab({ students, attendance, updateAttendance, 
     updateAttendance(newAtt);
   };
 
+  // One tab stop for the whole grid; arrow keys, Home and End move inside it.
+  const [cursor, setCursor] = useState({ row: 0, col: 0 });
+  const row = Math.min(cursor.row, Math.max(0, visibleDates.length - 1));
+  const col = Math.min(cursor.col, Math.max(0, students.length - 1));
+
+  const onGridKeyDown = (e) => {
+    const cell = e.target.closest('[data-cell]');
+    if (!cell) return;
+    let [r, c] = cell.dataset.cell.split(':').map(Number);
+    if (e.key === 'ArrowRight') c += 1;
+    else if (e.key === 'ArrowLeft') c -= 1;
+    else if (e.key === 'ArrowDown') r += 1;
+    else if (e.key === 'ArrowUp') r -= 1;
+    else if (e.key === 'Home') c = 0;
+    else if (e.key === 'End') c = students.length - 1;
+    else return;
+    e.preventDefault();
+    r = Math.max(0, Math.min(r, visibleDates.length - 1));
+    c = Math.max(0, Math.min(c, students.length - 1));
+    setCursor({ row: r, col: c });
+    e.currentTarget.querySelector(`[data-cell="${r}:${c}"]`)?.focus();
+  };
+
+  const statusLabel = (value) =>
+    t(value === 1 ? 'att.statusPresent' : value === 0 ? 'att.statusAbsent' : 'att.statusNone');
+
   const getCellClass = (value) => {
     if (value === 1) return 'cell-present';
     if (value === 0) return 'cell-absent';
@@ -51,10 +77,11 @@ export default function AttendanceTab({ students, attendance, updateAttendance, 
 
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
         <p className="text-sm text-gidim">
-          {t('att.clickHint')}
+          {t('att.clickHint')} {t('att.keyHint')}
         </p>
         <div className="flex gap-2 items-center">
           <select
+            aria-label={t('att.month')}
             value={activeMonth}
             onChange={e => setActiveMonth(e.target.value)}
             className="px-3 py-2 rounded-lg text-sm bg-sumi3 border border-line2 text-gi focus:border-hinomaru focus:outline-none"
@@ -68,13 +95,13 @@ export default function AttendanceTab({ students, attendance, updateAttendance, 
       </div>
 
       <div className="overflow-auto max-h-[75vh] border border-line rounded-lg shadow-sm">
-        <table className="min-w-full text-sm">
+        <table role="grid" aria-label={t('nav.attendance')} onKeyDown={onGridKeyDown} className="min-w-full text-sm">
           <thead>
             <tr className="bg-sumi3 text-gidim">
-              <th className="px-3 py-2 text-left font-serif sticky left-0 top-0 bg-sumi3 z-30">{t('att.date')}</th>
-              <th className="px-3 py-2 text-center font-bold font-serif sticky top-0 bg-sumi3 z-20 whitespace-nowrap">{t('att.total')}</th>
+              <th scope="col" className="px-3 py-2 text-left font-serif sticky left-0 top-0 bg-sumi3 z-30">{t('att.date')}</th>
+              <th scope="col" className="px-3 py-2 text-center font-bold font-serif sticky top-0 bg-sumi3 z-20 whitespace-nowrap">{t('att.total')}</th>
               {students.map(s => (
-                <th key={s} className="px-3 py-2 text-center whitespace-nowrap sticky top-0 bg-sumi3 z-20">{s}</th>
+                <th key={s} scope="col" className="px-3 py-2 text-center whitespace-nowrap sticky top-0 bg-sumi3 z-20">{s}</th>
               ))}
             </tr>
           </thead>
@@ -88,21 +115,30 @@ export default function AttendanceTab({ students, attendance, updateAttendance, 
                   key={date}
                   className={`border-b border-line ${i % 2 === 0 ? 'bg-sumi2' : 'bg-sumi'}`}
                 >
-                  <td className="px-3 py-2 font-medium text-gi whitespace-nowrap sticky left-0 bg-inherit z-10">
+                  <th scope="row" className="px-3 py-2 font-medium text-left text-gi whitespace-nowrap sticky left-0 bg-inherit z-10">
                     {formatDate(date, lang)}
-                  </td>
+                  </th>
                   <td className="px-3 py-2 text-center font-bold text-gi">
                     {hasData ? total : ''}
                   </td>
-                  {students.map(student => {
+                  {students.map((student, j) => {
                     const val = dayData[student];
                     return (
                       <td
                         key={student}
-                        className={`px-3 py-2 text-center select-none ${getCellClass(val)}`}
-                        onClick={() => toggleAttendance(date, student)}
+                        className={`p-0 h-px text-center select-none ${getCellClass(val)}`}
                       >
-                        {val === 1 ? '1' : val === 0 ? '0' : ''}
+                        <button
+                          type="button"
+                          data-cell={`${i}:${j}`}
+                          tabIndex={i === row && j === col ? 0 : -1}
+                          aria-label={`${student}, ${formatDate(date, lang)}: ${statusLabel(val)}`}
+                          onFocus={() => setCursor({ row: i, col: j })}
+                          onClick={() => toggleAttendance(date, student)}
+                          className="block w-full h-full min-h-[36px] px-3 py-2"
+                        >
+                          {val === 1 ? '1' : val === 0 ? '0' : ''}
+                        </button>
                       </td>
                     );
                   })}

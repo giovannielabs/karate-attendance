@@ -150,6 +150,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
     <section className="dojo-card mb-4 p-4 no-print">
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between text-left"
       >
         <h2 className="text-lg font-bold font-serif text-gi">{t('paste.title')}</h2>
@@ -159,8 +160,9 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
       {open && (
         <div className="mt-3 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <label className="text-sm font-medium text-gidim">{t('paste.classDate')}</label>
+            <label htmlFor="paste-date" className="text-sm font-medium text-gidim">{t('paste.classDate')}</label>
             <select
+              id="paste-date"
               value={date}
               onChange={(e) => { setDate(e.target.value); setPreview(null); setReplaceDay(false); setDone(null); }}
               className="flex-1 min-w-[8rem] sm:flex-none px-3 py-2.5 border border-line2 rounded-lg text-base sm:text-sm bg-sumi3 text-gi"
@@ -170,7 +172,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
               ))}
             </select>
             {dateHasData && (
-              <span className="text-xs text-indigosoft bg-sumi3 border border-line2 rounded px-2 py-1">
+              <span className="text-xs text-indigotext bg-sumi3 border border-line2 rounded px-2 py-1">
                 {t('paste.alreadyRecorded', { date: formatDate(date, lang), n: existingPresent })}
               </span>
             )}
@@ -197,11 +199,12 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
             </label>
           )}
           <textarea
+            aria-label={t('paste.title')}
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={5}
             placeholder={t('paste.placeholder')}
-            className="w-full px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-base focus:outline-none focus:border-hinomaru"
+            className="w-full px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-base focus:border-hinomaru"
           />
           <div className="flex flex-col sm:flex-row gap-2">
             <button
@@ -222,7 +225,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
           </div>
 
           {done && (
-            <div className="p-3 rounded text-sm bg-sumi3 border border-line2 text-indigosoft">{done}</div>
+            <div role="status" className="p-3 rounded text-sm bg-sumi3 border border-line2 text-indigotext">{done}</div>
           )}
 
           {preview && (
@@ -236,7 +239,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
                   <p className="text-sm text-gifaint">{t('paste.noneMatched')}</p>
                 )}
                 {pastedFresh.length > 0 && (
-                  <p className="text-sm text-[#E8786C]">{pastedFresh.join(', ')}</p>
+                  <p className="text-sm text-hinotext">{pastedFresh.join(', ')}</p>
                 )}
                 {pastedUnchanged.map((name) => (
                   <p key={name} className="text-sm text-gidim">
@@ -254,7 +257,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
                   <p className="text-xs text-gifaint mb-1">
                     {t('paste.keptHint')}
                   </p>
-                  <p className="text-sm text-[#E8786C]">{kept.join(', ')}</p>
+                  <p className="text-sm text-hinotext">{kept.join(', ')}</p>
                 </div>
               )}
 
@@ -315,6 +318,7 @@ export default function PasteAttendance({ students, attendance, updateBoth }) {
               <div>
                 <button
                   onClick={() => setShowAbsent((v) => !v)}
+                  aria-expanded={showAbsent}
                   className="font-semibold text-sm font-serif text-gi"
                 >
                   {t('paste.absent', { n: absent.length })} {showAbsent ? '▲' : '▸'}

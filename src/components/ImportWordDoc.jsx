@@ -61,16 +61,17 @@ export default function ImportWordDoc({ students, onImport }) {
       </p>
       <input
         type="file"
+        aria-label={t('word.title')}
         accept=".docx"
         onChange={handleFileChange}
         className="block w-full text-sm text-gidim bg-sumi3 border border-line2 rounded file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-hinomaru file:text-white hover:file:bg-hinomarudeep"
       />
 
       {status && (
-        <div className={`mt-3 p-3 rounded text-sm border border-line2 ${
-          status.type === 'error' ? 'bg-sumi3 text-hinomaru' :
+        <div role={status.type === 'error' ? 'alert' : 'status'} className={`mt-3 p-3 rounded text-sm border border-line2 ${
+          status.type === 'error' ? 'bg-sumi3 text-hinotext' :
           status.type === 'loading' ? 'bg-sumi3 text-gold' :
-          'bg-sumi3 text-indigosoft'
+          'bg-sumi3 text-indigotext'
         }`}>
           {status.message}
         </div>

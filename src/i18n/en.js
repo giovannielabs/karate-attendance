@@ -2,6 +2,17 @@
 // ja.js must carry exactly the same keys; scripts/test-i18n.mjs enforces it.
 export default {
   // App shell
+  // Accessibility names
+  'app.skip': 'Skip to main content',
+  'nav.label': 'Sections',
+  'att.month': 'Month',
+  'att.keyHint': 'On a keyboard, use the arrow keys to move and Enter to change.',
+  'att.statusPresent': 'present',
+  'att.statusAbsent': 'absent',
+  'att.statusNone': 'not recorded',
+  'an.pickSection': 'Section to show',
+  'charts.pick': 'Chart to show',
+  'manage.editName': 'New name for {name}',
   'app.title': 'Karate Black Belt Program 2026',
   'app.titleShort': 'Karate Black Belt Program',
   'app.lastSaved': 'Last saved: {time}',

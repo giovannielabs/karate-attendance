@@ -203,11 +203,12 @@ export default function ManageStudentsTab({
         <div className="flex gap-2">
           <input
             type="text"
+            aria-label={t('manage.addStudent')}
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && addStudent()}
             placeholder={t('manage.namePlaceholder')}
-            className="flex-1 px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg focus:outline-none focus:border-hinomaru"
+            className="flex-1 px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg focus:border-hinomaru"
           />
           <button
             onClick={addStudent}
@@ -233,19 +234,20 @@ export default function ManageStudentsTab({
                 <>
                   <input
                     autoFocus
+                    aria-label={t('manage.editName', { name })}
                     value={editValue}
                     onChange={e => setEditValue(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') saveEdit(); if (e.key === 'Escape') setEditingName(null); }}
-                    className="flex-1 px-2 py-1 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-sm focus:outline-none focus:border-hinomaru"
+                    className="flex-1 px-2 py-1 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-sm focus:border-hinomaru"
                   />
-                  <button onClick={saveEdit} className="text-indigosoft hover:text-gi text-sm font-medium">{t('manage.save')}</button>
+                  <button onClick={saveEdit} className="text-indigotext hover:text-gi text-sm font-medium">{t('manage.save')}</button>
                   <button onClick={() => setEditingName(null)} className="text-gifaint hover:text-gidim text-sm">{t('manage.cancel')}</button>
                 </>
               ) : (
                 <>
                   <span className="flex-1 font-medium text-gi">{name}</span>
-                  <button onClick={() => startEdit(name)} className="text-indigosoft hover:text-gi text-sm font-medium">{t('manage.edit')}</button>
-                  <button onClick={() => removeStudent(name)} className="text-hinomaru hover:text-hinomarudeep text-sm font-medium">{t('manage.remove')}</button>
+                  <button onClick={() => startEdit(name)} aria-label={`${t('manage.edit')}: ${name}`} className="text-indigotext hover:text-gi text-sm font-medium">{t('manage.edit')}</button>
+                  <button onClick={() => removeStudent(name)} aria-label={`${t('manage.remove')}: ${name}`} className="text-hinotext hover:text-gi text-sm font-medium">{t('manage.remove')}</button>
                 </>
               )}
             </div>
@@ -314,10 +316,11 @@ export default function ManageStudentsTab({
             </button>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gidim mb-1">
+            <label htmlFor="import-json" className="block text-sm font-medium text-gidim mb-1">
               {t('manage.importJson')}
             </label>
             <input
+              id="import-json"
               type="file"
               accept=".json"
               onChange={handleImportJSON}
@@ -327,7 +330,7 @@ export default function ManageStudentsTab({
           <div className="pt-3 border-t border-line2">
             <button
               onClick={handleReset}
-              className="dojo-ghost px-4 py-2 text-hinomaru border-hinomaru"
+              className="dojo-ghost px-4 py-2 text-hinotext border-hinomaru"
             >
               {t('manage.reset')}
             </button>

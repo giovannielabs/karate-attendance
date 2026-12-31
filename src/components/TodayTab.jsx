@@ -61,14 +61,14 @@ export default function TodayTab({ students = [], attendance = {}, onTakeAttenda
     <div className="max-w-md mx-auto px-1">
       {/* 1 · Eyebrow */}
       <div className="font-serif text-sm text-gidim flex items-baseline gap-2 mb-1 tracking-wide">
-        <span className="text-hinomaru text-base">今日</span>
+        <span className="text-hinotext text-base">今日</span>
         <span>
           {t('today.eyebrow', { date: eyebrowDate, n: snapshot.classesHeld })}
         </span>
       </div>
 
       {/* 2 · Title */}
-      <h1 className="font-serif text-gi text-5xl leading-none mb-1">{t('today.title')}</h1>
+      <h2 className="font-serif text-gi text-5xl leading-none mb-1">{t('today.title')}</h2>
       <span className="dojo-brush mb-5" />
 
       {/* 3 · Primary CTA */}
