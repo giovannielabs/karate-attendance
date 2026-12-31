@@ -64,8 +64,8 @@ export default function App() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-hinomaru mx-auto mb-4"></div>
+        <div className="text-center" role="status">
+          <div aria-hidden="true" className="animate-spin rounded-full h-12 w-12 border-b-2 border-hinomaru mx-auto mb-4"></div>
           <p className="text-gidim">{t('app.loading')}</p>
         </div>
       </div>
@@ -74,6 +74,7 @@ export default function App() {
 
   return (
     <div className="max-w-[1400px] mx-auto p-4">
+      <a href="#main" className="skip-link no-print">{t('app.skip')}</a>
       <header className="text-center mb-6 relative">
         <LanguageToggle className="absolute right-0 top-0 no-print" />
         <div className="font-serif text-xs tracking-[0.16em] uppercase text-gidim mb-1">
@@ -85,14 +86,16 @@ export default function App() {
         <span className="dojo-brush mx-auto mt-3" />
         <p className="text-sm text-gifaint mt-3">
           {t('app.lastSaved', { time: savedTime })}
-          {error && <span className="text-hinomaru ml-2">{t('app.offline')}</span>}
+          {error && <span className="text-hinotext ml-2">{t('app.offline')}</span>}
         </p>
       </header>
 
-      <nav className="flex flex-wrap justify-center gap-2 mb-6 no-print">
+      <nav aria-label={t('nav.label')} className="flex flex-wrap justify-center gap-2 mb-6 no-print">
         {TABS.map(tab => (
           <button
             key={tab}
+            type="button"
+            aria-current={activeTab === tab ? 'page' : undefined}
             onClick={() => setActiveTab(tab)}
             className={`text-sm px-2 py-1 sm:px-5 sm:py-2 rounded-lg font-medium transition-colors ${
               activeTab === tab ? 'tab-active' : 'tab-inactive'
@@ -103,7 +106,7 @@ export default function App() {
         ))}
       </nav>
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         {activeTab === 'today' && (
           <TodayTab
             students={sortedStudents}

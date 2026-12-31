@@ -165,6 +165,7 @@ export default function ChartsTab({ students, attendance }) {
       <div className="flex flex-wrap gap-2 justify-between mb-4 no-print">
         <div className="flex gap-2 items-center">
           <select
+            aria-label={t('charts.pick')}
             value={activeChart}
             onChange={e => setActiveChart(e.target.value)}
             className="px-3 py-2 border border-line2 rounded-lg text-sm bg-sumi2 text-gi"

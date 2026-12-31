@@ -13,6 +13,15 @@ body {
   background-attachment: fixed;
 }
 
+/* Keyboard focus, visible on every surface */
+:focus-visible { outline: 3px solid #EFE7D8; outline-offset: 2px; }
+td :focus-visible { outline-offset: -3px; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 8px; background: #EFE7D8; color: #241F1B; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 /* Brush-stroke divider (sumi red), reusable: <span class="dojo-brush" /> */
 .dojo-brush {
   display: block; height: 10px; width: 96px;
@@ -37,7 +46,7 @@ body {
 
 /* Attendance grid cells — present is "stamped" with the red seal */
 .cell-present {
-  @apply bg-hinomaru/25 text-[#E8786C] font-bold cursor-pointer hover:bg-hinomaru/40;
+  @apply bg-hinomaru/25 text-hinotext font-bold cursor-pointer hover:bg-hinomaru/40;
 }
 .cell-absent {
   @apply bg-sumi3 text-gifaint cursor-pointer hover:bg-sumi2;
@@ -48,7 +57,7 @@ body {
 
 /* Percentage color coding — gold marks what's earned */
 .pct-high { @apply text-gold font-semibold; }
-.pct-mid  { @apply text-indigosoft font-semibold; }
+.pct-mid  { @apply text-indigotext font-semibold; }
 .pct-low  { @apply text-gifaint font-semibold; }
 
 /* Tabs */

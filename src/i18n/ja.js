@@ -4,6 +4,17 @@
 // 2026-09-05; to be read by a native speaker before the JUKF visit.
 export default {
   // App shell
+  // Accessibility names
+  'app.skip': '本文へスキップ',
+  'nav.label': 'メニュー',
+  'att.month': '月',
+  'att.keyHint': 'キーボードでは矢印キーで移動、Enterで切替。',
+  'att.statusPresent': '出席',
+  'att.statusAbsent': '欠席',
+  'att.statusNone': '未記録',
+  'an.pickSection': '表示する項目',
+  'charts.pick': '表示するグラフ',
+  'manage.editName': '{name} の新しい名前',
   'app.title': '空手 黒帯プログラム 2026',
   'app.titleShort': '空手 黒帯プログラム',
   'app.lastSaved': '最終保存: {time}',

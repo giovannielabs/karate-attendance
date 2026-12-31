@@ -119,7 +119,7 @@ export default function AnalyticsTab({ students, attendance }) {
                 <td className="px-4 py-2 font-bold text-lg text-gi">{i < 3 ? MEDALS[i] : i + 1}</td>
                 <td className="px-4 py-2 font-medium text-gi">{s.name}</td>
                 <td className="px-4 py-2 text-center text-gold font-serif">{s.attended}</td>
-                <td className="px-4 py-2 text-center text-indigosoft font-semibold">{s.percentage}%</td>
+                <td className="px-4 py-2 text-center text-indigotext font-semibold">{s.percentage}%</td>
               </tr>
             ))}
           </tbody>
@@ -149,9 +149,9 @@ export default function AnalyticsTab({ students, attendance }) {
                 <td className="px-4 py-2 text-gidim">{i + 1}</td>
                 <td className="px-4 py-2 font-medium text-gi">{s.name}</td>
                 <td className="px-4 py-2 text-center text-gold font-serif">{s.attended}</td>
-                <td className="px-4 py-2 text-center text-hinomaru font-semibold">{s.total - s.attended}</td>
+                <td className="px-4 py-2 text-center text-hinotext font-semibold">{s.total - s.attended}</td>
                 <td className="px-4 py-2 text-center text-gi font-serif">{s.total}</td>
-                <td className="px-4 py-2 text-center text-indigosoft font-semibold">{s.percentage}%</td>
+                <td className="px-4 py-2 text-center text-indigotext font-semibold">{s.percentage}%</td>
               </tr>
             ))}
           </tbody>
@@ -237,6 +237,7 @@ export default function AnalyticsTab({ students, attendance }) {
       <div className="flex flex-wrap gap-2 justify-between mb-4 no-print">
         <div className="flex gap-2 items-center">
           <select
+            aria-label={t('an.pickSection')}
             value={activeSection}
             onChange={e => setActiveSection(e.target.value)}
             className="px-3 py-2 border border-line2 rounded-lg text-sm bg-sumi3 text-gi"
@@ -255,6 +256,7 @@ export default function AnalyticsTab({ students, attendance }) {
             {t('an.downloadFull')}
           </button>
           <select
+            aria-label={t('att.month')}
             value={selectedMonth}
             onChange={e => setSelectedMonth(e.target.value)}
             className="px-3 py-2 border border-line2 rounded-lg text-sm bg-sumi3 text-gi"

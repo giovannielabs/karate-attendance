@@ -77,6 +77,7 @@ export default function PasteNamesBulkAdd({ students, onAdd }) {
     <section className="dojo-card p-4">
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between text-left"
       >
         <h2 className="text-lg font-serif text-gi">{t('bulk.title')}</h2>
@@ -89,11 +90,12 @@ export default function PasteNamesBulkAdd({ students, onAdd }) {
             {t('bulk.intro')}
           </p>
           <textarea
+            aria-label={t('bulk.title')}
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={5}
             placeholder={t('paste.placeholder')}
-            className="w-full px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-base focus:outline-none focus:border-hinomaru"
+            className="w-full px-3 py-2 bg-sumi3 border border-line2 text-gi placeholder-gifaint rounded-lg text-base focus:border-hinomaru"
           />
           <div className="flex flex-col sm:flex-row gap-2">
             <button
@@ -114,7 +116,7 @@ export default function PasteNamesBulkAdd({ students, onAdd }) {
           </div>
 
           {done && (
-            <div className="p-3 rounded-lg text-sm bg-sumi3 border border-line text-indigosoft">{done}</div>
+            <div className="p-3 rounded-lg text-sm bg-sumi3 border border-line text-indigotext">{done}</div>
           )}
 
           {preview && (

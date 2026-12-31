@@ -14,11 +14,13 @@ export default {
         sumi3:   '#3E352E',
         gi:      '#EFE7D8',
         gidim:   '#BCB1A1',
-        gifaint: '#8B8174',
+        gifaint: '#ABA092', // light enough for small text on the cards (4.5:1)
         hinomaru:     '#D23B2C',
         hinomarudeep: '#A82A1E',
         indigoink:    '#3E5C82',
-        indigosoft:   '#5E7CA3',
+        indigosoft:   '#456590', // button hover
+        indigotext:   '#9DB5D6', // blue words on dark cards
+        hinotext:     '#F08B80', // red words on dark cards
         gold:    '#C8A24B',
         line:    'rgba(239,231,216,0.12)',
         line2:   'rgba(239,231,216,0.18)',
